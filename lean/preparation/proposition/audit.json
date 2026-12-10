@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ordinary series starts at degree zero. Its first sequence term is constantCoeff A, whose value is one.",
+      "clause": "coefficient-series",
+      "conclusion": "The same A quantified in the first binder supplies the coefficient at each index n in the parity conclusion.",
+      "definitions": "The ordinary coefficient extraction [x^n]A(x) corresponds to coeff n A in Mathlib and has values in the integers.",
+      "dependencies": "Mathlib PowerSeries and coeff implement the integral formal series and ordinary coefficient extraction in the source.",
+      "hypotheses": "The two implications select the series satisfying the fixed equation and the constant coefficient derived at degree zero.",
+      "nonvacuity": "The pinned generatingSeries inhabits PowerSeries ℤ and generating_equation supplies a witness for both target premises.",
+      "quantifiers": "The target quantifies over all integral formal power series A and specifies their ordinary coefficients at each natural degree.",
+      "scope_and_credit": "The A222014 heading and OFFSET identify the ordinary coefficient sequence with first index zero, attributed to Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r is zero, the range is empty, the factorial is one, and both powers have exponent zero. The summand is one.",
+      "clause": "factorial-product-equation",
+      "conclusion": "The coefficient equation uses the same A222014 summand at every degree, with the X power giving the exact finite window.",
+      "definitions": "The term has C of r factorial, X to r, A to r squared, and a unit inverse whose every factor has A to r.",
+      "dependencies": "The correspondence uses Mathlib multiplication, natural powers and invOfUnit. The upstream term has the same specialization.",
+      "hypotheses": "Each product factor has constant coefficient one because it is one plus a multiple of X. The product is invertible over the integers.",
+      "nonvacuity": "The pinned generating_equation satisfies the same recurrence because the upstream term unfolds to the frozen a222014Term.",
+      "quantifiers": "The source sums over outer indices r at least zero and multiplies over j from one through r. Lean shifts k by one to implement j.",
+      "scope_and_credit": "The factorial and both exponent positions come from the A222014 heading. A222013 has triangular and factor-index exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With r = 0 the denominator and its inverse both equal one. The r = 0 summand equals one as well.",
+      "clause": "unit-denominator",
+      "conclusion": "The denominator is a unit with constant term one and invOfUnit with unit argument one implements the formal division.",
+      "definitions": "Finset.range r yields the factor indices after shifting by one. The product over the empty range is one.",
+      "dependencies": "The product and unit inverse are Mathlib operations. The pinned denominator_constant establishes the unit coefficient in the same product.",
+      "hypotheses": "Every factor has constant coefficient one for any integral series A since it is one plus a multiple of X, so the denominator does too.",
+      "nonvacuity": "The inverse exists for all integral series A in the term definition. The pinned generating series satisfies the whole recurrence.",
+      "quantifiers": "For each natural r and every A, the denominator is a finite product over j from one through r.",
+      "scope_and_credit": "Hanna’s quotient in the A222014 heading gives the denominator. The frozen assumption states how to invert it formally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 only r = 0 contributes and that summand is one. At each positive N the range also retains its upper endpoint r = N.",
+      "clause": "coefficient-window",
+      "conclusion": "The finite coefficient equation represents the formal sum at each degree and the normalization supplies the constant coefficient one.",
+      "definitions": "The factor X to r makes the degree N coefficient of that summand zero when r exceeds N, including after multiplication by the inverse.",
+      "dependencies": "The fixed term_coeff_eq_zero explains the truncation and generating_unique identifies any integral series satisfying the fixed equation.",
+      "hypotheses": "The normalization follows from the N = 0 member of the same coefficient family. Its explicit statement preserves the admissible series.",
+      "nonvacuity": "At the fixed commit, generating_equation proves the normalization and the whole coefficient family for an integral series.",
+      "quantifiers": "For every natural degree N, Finset.range (N + 1) includes precisely all natural indices r from zero through N.",
+      "scope_and_credit": "The frozen README gives the finite coefficient interpretation of the formal sum in the A222014 heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the coefficient is one and 1 = 2^0. Every positive index is included by the universal quantifier as well.",
+      "clause": "parity-equivalence",
+      "conclusion": "The Lean biconditional gives oddness from a power witness and produces a power witness from oddness, matching Hanna’s iff.",
+      "definitions": "Odd (coeff n A) is integer oddness. Each power 2^k is positive, so n = 2^k − 1 is equivalent to n + 1 = 2^k over naturals.",
+      "dependencies": "The pinned generating_unique identifies A with generatingSeries and hanna_conjecture supplies both directions for the coefficients of mk a.",
+      "hypotheses": "The parity is for coefficients of the integral series satisfying the OEIS equation. The index and exponent need no additional restriction.",
+      "nonvacuity": "The pinned generating_equation gives a witness for the premises. The degree-zero coefficient gives an instance on the odd side.",
+      "quantifiers": "The universal natural index n and the existential natural exponent k occur in their original positions in the equivalence.",
+      "scope_and_credit": "Paul D. Hanna proposed the December 6, 2024 conjecture. TrureTuring supplies the pinned formal proof of its full equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET zero and the bound k at least zero jointly include n = k = 0 while leaving all other natural indices in scope.",
+      "clause": "zero-index-and-exponent",
+      "conclusion": "At n = 0 the coefficient is odd, and k = 0 satisfies n + 1 = 2^k, so both sides include the boundary case.",
+      "definitions": "The frozen convention for natural numbers matches Lean Nat. The OEIS OFFSET and bound on the exponent both admit zero.",
+      "dependencies": "Mathlib natural exponentiation gives 2^0 = 1 and constantCoeff is the formal power-series coefficient at degree zero.",
+      "hypotheses": "The normalization forces the zero coefficient to be one. Neither the index nor the exponent is required to be strictly positive.",
+      "nonvacuity": "The pinned generatingSeries satisfies the premises and realizes the n = 0 case with coefficient one.",
+      "quantifiers": "Both n and k range over Lean naturals, including zero. The exponent remains existential for each universally quantified index.",
+      "scope_and_credit": "The zero-based reading follows from the A222014 OFFSET and Hanna’s explicit bound on the exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e77e900ebfc93886aabdaebf4decf19f43507ba7b1e131845579417dace413b4",
+  "repository": "lean4human/L4H-20261210-113528-E164-HannaA222014Parity",
+  "reviewer_operation": "site-review-QEiFjeqdq4zRikA_PKodaMOpnbf5A4qwGyaNDKkb7tE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A222014 heading specifies the ordinary generating function, OFFSET fixes the starting index at zero, and the dated COMMENTS item gives the complete parity equivalence. The anchored clauses cover coefficient extraction, the factorial-product summand and its two exponent positions, formal inversion, the exact finite window and normalization, and both directions at every index. The fixed upstream existence and uniqueness declarations confirm that the target premises describe the intended series.",
+  "source_digest": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a",
+  "target_id": "proposition"
+}

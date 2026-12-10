@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)=[x^n]A(x)$ be the coefficients of the ordinary generating function for OEIS A222014, the formal power series $A(x)\\in\\mathbb{Z}[[x]]$ determined by",
+      "id": "coefficient-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r^2}}{\\displaystyle\\prod_{j=1}^{r}\\bigl(1+jxA(x)^r\\bigr)}.$$",
+      "id": "factorial-product-equation",
+      "lean_fragment": "noncomputable def a222014Term (r : ℕ) (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  C (r.factorial : ℤ) * X ^ r * A ^ (r ^ 2) *\n    invOfUnit (∏ k ∈ Finset.range r, (1 + C ((k + 1 : ℕ) : ℤ) * X * A ^ r)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product is $1$. Each denominator has degree-zero coefficient $1$ and is inverted in $\\mathbb{Z}[[x]]$.",
+      "id": "unit-denominator",
+      "lean_fragment": "invOfUnit (∏ k ∈ Finset.range r, (1 + C ((k + 1 : ℕ) : ℤ) * X * A ^ r)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In degree $N$, only $0\\le r\\le N$ contributes, and degree zero gives $A(0)=1$.",
+      "id": "coefficient-window",
+      "lean_fragment": "constantCoeff A = 1 →\n    (∀ N : ℕ, coeff N A = ∑ r ∈ Finset.range (N + 1), coeff N (a222014Term r A)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "id": "parity-equivalence",
+      "lean_fragment": "∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$, so $n=k=0$ is included.",
+      "id": "zero-index-and-exponent",
+      "lean_fragment": "∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29f89affc5c94ad2cc3f3830a9f4908f0d0efaa6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the defining equation at each finite coefficient window and includes both directions of Hanna’s classification from index zero.",
+      "credit": "Paul D. Hanna proposed the conjecture on December 6, 2024 in OEIS A222014. The pinned TrureTuring declaration supplies the complete formal solution.",
+      "motivation": "Classify the parity of every coefficient of the factorial-product ordinary generating series recorded as OEIS A222014.",
+      "statement": "Let $a(n)=[x^n]A(x)$ be the coefficients of the ordinary generating function for OEIS A222014, the formal power series $A(x)\\in\\mathbb{Z}[[x]]$ determined by\n\n$$A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r^2}}{\\displaystyle\\prod_{j=1}^{r}\\bigl(1+jxA(x)^r\\bigr)}.$$\n\nPaul D. Hanna conjectured that for every nonnegative integer $n$,\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "title": "Hanna’s parity conjecture for OEIS A222014"
+    },
+    "zh": {
+      "contribution": "Lean 用按次数截断的求和表达原方程，并覆盖从零开始的所有下标及奇偶性充要条件的两个方向。",
+      "credit": "Paul D. Hanna 于 2024 年 12 月 6 日在 OEIS A222014 提出该猜想。固定版本的 TrureTuring 声明给出了完整形式化解答。",
+      "motivation": "确定 OEIS A222014 的阶乘乘积型普通生成函数每个整数系数的奇偶性。",
+      "statement": "设 $a(n)=[x^n]A(x)$ 为 OEIS A222014 的普通生成函数系数，其中形式幂级数 $A(x)\\in\\mathbb{Z}[[x]]$ 由下式确定。\n\n$$A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r^2}}{\\displaystyle\\prod_{j=1}^{r}\\bigl(1+jxA(x)^r\\bigr)}.$$\n\nPaul D. Hanna 猜想，对每个非负整数 $n$，都有\n\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{N},\\ n+1=2^k.$$",
+      "title": "汉纳关于 OEIS A222014 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113528-E164-HannaA222014Parity",
+  "review_scope": {
+    "boundary_cases": "At r = 0 the empty product and summand equal one. At N = 0 only this summand contributes. At n = 0 the parity assertion includes exponent zero.",
+    "correspondence": {
+      "conclusion": "Every natural coefficient index gives an odd coefficient exactly when the index plus one is a power of two with a natural exponent.",
+      "correspondence": "The finite sum uses r from zero through N. The product uses k from zero through r − 1 and C (k + 1) implements the source index j from one through r.",
+      "definitions": "The coefficients are integers. The Lean a222014Term uses the factorial, the outer power of X, the square power of the series, and the inverse of the indexed product.",
+      "hypotheses": "The target assumes the coefficient equation at every degree and its degree-zero consequence that constantCoeff A = 1. Every denominator is a unit over the integers.",
+      "reviewer": "site-review-QEiFjeqdq4zRikA_PKodaMOpnbf5A4qwGyaNDKkb7tE",
+      "scope": "The target covers the full A222014 assertion. OEIS A222013 has a different generating function, with a triangular numerator exponent and a factor-index denominator exponent.",
+      "source_statement": "Hanna’s December 6, 2024 comment gives an equivalence for the sequence whose ordinary generating function is specified in the A222014 heading."
+    },
+    "dependencies": "The target uses Mathlib formal power series and unit inversion. The separate pinned solution uses generating_unique and hanna_conjecture in the A222014 module.",
+    "domains": "A ranges over integral formal power series, with integer coefficients. The outer term index, degree, coefficient index and witness exponent are naturals including zero.",
+    "nonvacuity": "The pinned generating_equation exhibits an integral series satisfying both premises. The pinned generating_unique identifies it with every qualifying A.",
+    "preparer": "site-publication-29f89affc5c94ad2cc3f3830a9f4908f0d0efaa6",
+    "reviewer": "site-review-QEiFjeqdq4zRikA_PKodaMOpnbf5A4qwGyaNDKkb7tE",
+    "source_sha256": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a",
+    "target_digest": "535f0ec741d7115d786f4eaaebef8d92f38c0bc125750e3607340eeee2d0c55e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A222014, COMMENTS, final item, signed Paul D. Hanna, Dec 06 2024: “Conjecture: a(n) is odd iff n = 2^k - 1 for some k >= 0.” The heading gives the ordinary generating-function equation and OFFSET gives the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A222014. The TrureTuring formalization at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves all indices in FactorialSquareExponentSumParity.hanna_conjecture. Its generating_equation and generating_unique identify the Lean coefficients with the series defined in OEIS.",
+    "revision": "29f89affc5c94ad2cc3f3830a9f4908f0d0efaa6",
+    "sha256": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a"
+  },
+  "source_digest": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a",
+  "sources": {
+    "README.md": {
+      "sha256": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def a222014Term (r : ℕ) (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  C (r.factorial : ℤ) * X ^ r * A ^ (r ^ 2) *\n    invOfUnit (∏ k ∈ Finset.range r, (1 + C ((k + 1 : ℕ) : ℤ) * X * A ^ r)) 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →\n    (∀ N : ℕ, coeff N A = ∑ r ∈ Finset.range (N + 1), coeff N (a222014Term r A)) →\n    ∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "535f0ec741d7115d786f4eaaebef8d92f38c0bc125750e3607340eeee2d0c55e"
+  },
+  "target_id": "proposition"
+}
