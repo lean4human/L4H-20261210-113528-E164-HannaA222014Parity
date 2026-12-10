@@ -24,6 +24,30 @@
           "value": "该猜想确定了这个隐式定义的级数在每个下标处的奇偶性。系数为奇数的充要条件是 $n+1$ 为 $2$ 的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "At r = 0 the empty product and summand equal one. At N = 0 only this summand contributes. At n = 0 the parity assertion includes exponent zero.",
+        "correspondence": {
+          "conclusion": "Every natural coefficient index gives an odd coefficient exactly when the index plus one is a power of two with a natural exponent.",
+          "correspondence": "The finite sum uses r from zero through N. The product uses k from zero through r − 1 and C (k + 1) implements the source index j from one through r.",
+          "definitions": "The coefficients are integers. The Lean a222014Term uses the factorial, the outer power of X, the square power of the series, and the inverse of the indexed product.",
+          "hypotheses": "The target assumes the coefficient equation at every degree and its degree-zero consequence that constantCoeff A = 1. Every denominator is a unit over the integers.",
+          "reviewer": "site-review-QEiFjeqdq4zRikA_PKodaMOpnbf5A4qwGyaNDKkb7tE",
+          "scope": "The target covers the full A222014 assertion. OEIS A222013 has a different generating function, with a triangular numerator exponent and a factor-index denominator exponent.",
+          "source_statement": "Hanna’s December 6, 2024 comment gives an equivalence for the sequence whose ordinary generating function is specified in the A222014 heading."
+        },
+        "dependencies": "The target uses Mathlib formal power series and unit inversion. The separate pinned solution uses generating_unique and hanna_conjecture in the A222014 module.",
+        "domains": "A ranges over integral formal power series, with integer coefficients. The outer term index, degree, coefficient index and witness exponent are naturals including zero.",
+        "evidence": {
+          "audit_sha256": "6594a45b2916c5335e4e1910a75d65a0106b68e6d6af18a03375e62365bcb355",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e77e900ebfc93886aabdaebf4decf19f43507ba7b1e131845579417dace413b4"
+        },
+        "nonvacuity": "The pinned generating_equation exhibits an integral series satisfying both premises. The pinned generating_unique identifies it with every qualifying A.",
+        "preparer": "site-publication-29f89affc5c94ad2cc3f3830a9f4908f0d0efaa6",
+        "reviewer": "site-review-QEiFjeqdq4zRikA_PKodaMOpnbf5A4qwGyaNDKkb7tE",
+        "source_sha256": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a",
+        "target_digest": "535f0ec741d7115d786f4eaaebef8d92f38c0bc125750e3607340eeee2d0c55e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "29f89affc5c94ad2cc3f3830a9f4908f0d0efaa6",
         "sha256": "fc5e539512c5e24568c01da5d56262dea93e5388484879ff8e435095b15a0d7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "535f0ec741d7115d786f4eaaebef8d92f38c0bc125750e3607340eeee2d0c55e"
     }
   }
